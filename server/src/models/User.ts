@@ -1,0 +1,47 @@
+import mongoose, { Document, Schema } from 'mongoose';
+
+export interface IUser extends Document {
+    email: string;
+    password: string;
+    username: string;
+    virtualBalance: number;
+    subscriptionTier: 'basic' | 'pro' | 'premium';
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+const UserSchema: Schema = new Schema(
+    {
+        email: {
+            type: String,
+            required: true,
+            unique: true,
+            lowercase: true,
+            trim: true,
+        },
+        password: {
+            type: String,
+            required: true,
+        },
+        username: {
+            type: String,
+            required: true,
+            unique: true,
+            trim: true,
+        },
+        virtualBalance: {
+            type: Number,
+            default: 1000,
+        },
+        subscriptionTier: {
+            type: String,
+            enum: ['basic', 'pro', 'premium'],
+            default: 'basic',
+        },
+    },
+    {
+        timestamps: true,
+    }
+);
+
+export default mongoose.model<IUser>('User', UserSchema);
